@@ -4,38 +4,36 @@
 
 
 {{/* Define slot values */}}
-{{define "rows.users.slot"}}
-    {{range .}}
-    <tr>
-        <td>{{.Name}}</td>
-        <td>{{.Email}}</td>
-    </tr>{{end}}
+{{define "first.table-body"}}
+    {{range .RowsData}}
+        <tr>
+            <td>{{.Name}}</td>
+            <td>{{.Email}}</td>
+        </tr>{{end}}
 {{end}}
 
-{{define "rows.orders.slot"}}
-    {{range .}}
-    <tr>
-        <td>{{.ID}}</td>
-        <td>{{.Total}}</td>
-    </tr>{{end}}
+{{define "second.table-body"}}
+    {{range .RowsData}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Total}}</td>
+        </tr>{{end}}
 {{end}}
 
 {{/*Lets you override the "content" block in the layout */}}
 {{define "content"}}
-    {{template "table" (params
+    {{template "first.table" (params
     "Headers" (slice "Name" "Email")
     "Class"   "striped"
-    "Body"    (render "rows.users.slot" .Users)
+    "RowsData" .Users
     )}}
-
     <p>Between…</p>
 
-    {{template "table" (params
+    {{template "second.table" (params
     "Headers" (slice "Order #" "Total")
     "Class"   ""
-    "Body"    (render "rows.orders.slot" .Orders)
+    "RowsData" .Orders
     )}}
-    {{/*  The render function cannot stream  */}}
 {{end}}
 
 {{/* PAGE ENTRYPOINT: execute this; it invokes the layout */}}

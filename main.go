@@ -56,10 +56,11 @@ func mustParseTemplates() *template.Template {
 	}
 	// Parse component + layout first, then the page so its defines override blocks.
 	tpl = template.Must(template.New("").Funcs(funcs).ParseFiles(
-		"templates/components/table.tmpl",
 		"templates/layouts/base.tmpl",
 		"templates/pages/report.tmpl",
 	))
+	registerTableComponent(tpl, "first")
+	registerTableComponent(tpl, "second")
 	return tpl
 }
 
